@@ -44,22 +44,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const revealElements = document.querySelectorAll(".reveal");
   if (revealElements.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        rootMargin: "0px 0px -10% 0px",
-        threshold: 0.2,
-      }
-    );
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          rootMargin: "0px 0px -10% 0px",
+          threshold: 0.2,
+        }
+      );
 
-    revealElements.forEach((element) => observer.observe(element));
+      revealElements.forEach((element) => observer.observe(element));
+    } else {
+      revealElements.forEach((element) =>
+        element.classList.add("is-visible")
+      );
+    }
   }
 
   const filterButtons = document.querySelectorAll("[data-filter]");
