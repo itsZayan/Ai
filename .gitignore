@@ -1,0 +1,20 @@
+# Dependency directories
+node_modules/
+bower_components/
+
+# Build outputs
+/dist/
+/build/
+/.cache/
+
+# Environment files
+.env
+.env.*
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.idea/
+.vscode/
